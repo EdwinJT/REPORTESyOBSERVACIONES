@@ -82,6 +82,7 @@ export function mapUnifiedReportToExcelRow(rep) {
     (Array.isArray(rep.fotos) ? rep.fotos.length : 0);
 
   const unpackedVideo = unpackVideoAudioField(rep.video);
+  const effectiveTurno = String(rep.turno || unpackedVideo.turno || '').trim();
   const rawVideoPath = rep.video_ruta || unpackedVideo.videoPath || rep.video_local?.ruta_remota || '';
   const cleanVideoPath = rawVideoPath
     ? stripExpiringSignedUrl(rawVideoPath)
@@ -96,7 +97,7 @@ export function mapUnifiedReportToExcelRow(rep) {
       : seguimientos
           .map(
             (s, i) =>
-              `[#${i + 1} ${s.fecha || ''} - ${s.estado_seguimiento || 'Seguimiento'}]: ${s.comentario || ''}`
+              `[#${i + 1} ${s.fecha || ''}${s.turno ? ` (${s.turno})` : ''} - ${s.estado_seguimiento || 'Seguimiento'}]: ${s.comentario || ''}`
           )
           .join(' | ');
 
@@ -113,7 +114,7 @@ export function mapUnifiedReportToExcelRow(rep) {
     origen_unificado: origenLabel,
     fuera_catalogo: rep.es_nuevo_codigo || rep.fuera_catalogo ? 'SÍ (Creado en campo)' : 'Catálogo Base',
     fecha: String(rep.fecha || ''),
-    hora_peru: String(rep.hora_peru || '--:--'),
+    hora_peru: `${String(rep.hora_peru || '--:--')}${effectiveTurno ? ` (${effectiveTurno})` : ''}`,
     tipo: String(rep.tipo || 'Observación'),
     prioridad: String(rep.prioridad || 'Media'),
     observacion: String(rep.observacion || ''),

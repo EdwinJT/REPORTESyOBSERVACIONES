@@ -12,20 +12,25 @@ export const MAX_AUDIO_DURATION_SEC = 120; // 2 minutos máx. por nota de voz
 export const MAX_AUDIO_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB máx.
 
 /**
- * Empaqueta la ruta de video opcional y la ruta de audio opcional en un solo valor
- * compatible con la columna `video text NULL` de `public.reportes`.
+ * Empaqueta la ruta de video opcional, la ruta de audio opcional y el turno operativo
+ * en un solo valor compatible con la columna `video text NULL` de `public.reportes`.
  */
-export function packVideoAudioField(videoPath = null, audioPath = null, audioDurationSec = 0) {
+export function packVideoAudioField(videoPath = null, audioPath = null, audioDurationSec = 0, turno = '') {
   const cleanVideo = videoPath ? String(videoPath).trim() : null;
   const cleanAudio = audioPath ? String(audioPath).trim() : null;
-  if (!cleanAudio) {
+  const cleanTurno = turno ? String(turno).trim() : '';
+  if (!cleanAudio && !cleanTurno) {
     return cleanVideo || null;
   }
-  return JSON.stringify({
+  const payload = {
     video: cleanVideo || null,
-    audio: cleanAudio,
-    audio_duracion_seg: Math.max(0, Math.round(Number(audioDurationSec) || 0))
-  });
+    audio: cleanAudio || null,
+    audio_duracion_seg: cleanAudio ? Math.max(0, Math.round(Number(audioDurationSec) || 0)) : 0
+  };
+  if (cleanTurno) {
+    payload.turno = cleanTurno;
+  }
+  return JSON.stringify(payload);
 }
 
 /**
@@ -33,11 +38,11 @@ export function packVideoAudioField(videoPath = null, audioPath = null, audioDur
  */
 export function unpackVideoAudioField(rawVideoField) {
   if (!rawVideoField || typeof rawVideoField !== 'string') {
-    return { videoPath: null, audioPath: null, audioDurationSec: 0 };
+    return { videoPath: null, audioPath: null, audioDurationSec: 0, turno: '' };
   }
   const trimmed = rawVideoField.trim();
   if (!trimmed) {
-    return { videoPath: null, audioPath: null, audioDurationSec: 0 };
+    return { videoPath: null, audioPath: null, audioDurationSec: 0, turno: '' };
   }
   if (trimmed.startsWith('{')) {
     try {
@@ -46,14 +51,15 @@ export function unpackVideoAudioField(rawVideoField) {
         return {
           videoPath: typeof parsed.video === 'string' && parsed.video.trim() ? parsed.video.trim() : null,
           audioPath: typeof parsed.audio === 'string' && parsed.audio.trim() ? parsed.audio.trim() : null,
-          audioDurationSec: Math.max(0, Math.round(Number(parsed.audio_duracion_seg) || 0))
+          audioDurationSec: Math.max(0, Math.round(Number(parsed.audio_duracion_seg) || 0)),
+          turno: typeof parsed.turno === 'string' && parsed.turno.trim() ? parsed.turno.trim() : ''
         };
       }
     } catch {
       // Si no es JSON válido, tratar como ruta directa de video
     }
   }
-  return { videoPath: trimmed, audioPath: null, audioDurationSec: 0 };
+  return { videoPath: trimmed, audioPath: null, audioDurationSec: 0, turno: '' };
 }
 
 /**

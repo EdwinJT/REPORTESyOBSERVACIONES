@@ -660,6 +660,9 @@ class SyncQueueService {
                 comentario: seg.comentario,
                 fotos: segFotosRutas
               };
+              if (seg.turno) {
+                remoteSegObj.turno = seg.turno;
+              }
               if (segAudioPath) {
                 remoteSegObj.audio = segAudioPath;
                 remoteSegObj.audio_duracion_seg = segAudioDur;
@@ -685,7 +688,8 @@ class SyncQueueService {
           const packedVideoField = packVideoAudioField(
             uploadedVideoPath,
             uploadedAudioPath,
-            uploadedAudioDuration
+            uploadedAudioDuration,
+            rep.turno || unpackedMedia.turno || ''
           );
 
           const postgresPayload = {

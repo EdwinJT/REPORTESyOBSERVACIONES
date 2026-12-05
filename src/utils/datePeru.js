@@ -74,6 +74,36 @@ export function calcularDiasTranscurridos(fechaInicialStr, hoyStr = getFechaHoyP
 }
 
 /**
+ * Devuelve el turno operativo automático según la hora de Perú (America/Lima):
+ * - Turno Día: 07:00 a 18:59
+ * - Turno Noche: 19:00 a 06:59
+ */
+export function getTurnoActualPeru(dateObj = new Date()) {
+  try {
+    const hourStr = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Lima',
+      hour: '2-digit',
+      hour12: false
+    }).format(dateObj);
+    const hour = Number(hourStr) % 24;
+    return hour >= 7 && hour < 19 ? 'Turno Día' : 'Turno Noche';
+  } catch {
+    return 'Turno Día';
+  }
+}
+
+/**
+ * Normaliza etiquetas de turno ("Turno Día" | "Turno Noche" | "").
+ */
+export function normalizeTurnoLabel(val = '') {
+  const s = String(val || '').trim().toLowerCase();
+  if (!s) return '';
+  if (s.includes('noche')) return 'Turno Noche';
+  if (s.includes('día') || s.includes('dia')) return 'Turno Día';
+  return '';
+}
+
+/**
  * Devuelve una etiqueta legible con los días transcurridos desde la fecha inicial.
  */
 export function formatDiasTranscurridos(fechaInicialStr, hoyStr = getFechaHoyPeru()) {

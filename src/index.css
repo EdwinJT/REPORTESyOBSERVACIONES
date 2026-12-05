@@ -5285,3 +5285,42 @@ body.design-v1-1.theme-night .m6-inline-followup.is-resolved {
     gap: 0.45rem;
   }
 }
+
+/* Insignia de Turno (Turno Día / Turno Noche) en observaciones y levantamientos */
+.turno-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  margin-top: 0.22rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.turno-badge.is-day {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FCD34D;
+}
+
+.turno-badge.is-night {
+  background: #E0E7FF;
+  color: #1E3A8A;
+  border-color: #A5B4FC;
+}
+
+body.theme-night .turno-badge.is-day {
+  background: #422006;
+  color: #FDE68A;
+  border-color: #D97706;
+}
+
+body.theme-night .turno-badge.is-night {
+  background: #172554;
+  color: #C7D2FE;
+  border-color: #6366F1;
+}

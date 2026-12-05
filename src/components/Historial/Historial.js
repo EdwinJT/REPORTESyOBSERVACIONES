@@ -276,13 +276,14 @@ export class HistorialModuleView {
     // Luego fusionar o agregar los de Supabase Cloud (`public.reportes`)
     for (const rem of this.cloudReports) {
       const existingLocal = unifiedMap.get(rem.id);
-      const { videoPath: remVideoPath, audioPath: remAudioPath, audioDurationSec } =
+      const { videoPath: remVideoPath, audioPath: remAudioPath, audioDurationSec, turno: remTurno } =
         unpackVideoAudioField(rem.video);
       if (existingLocal) {
         unifiedMap.set(rem.id, {
           ...existingLocal,
           ...rem,
           video: remVideoPath,
+          turno: remTurno || existingLocal.turno || '',
           // Preservar blobs locales si existen en este dispositivo
           fotos_locales: existingLocal.fotos_locales || [],
           video_local: existingLocal.video_local || null,
@@ -301,6 +302,7 @@ export class HistorialModuleView {
         unifiedMap.set(rem.id, {
           ...rem,
           video: remVideoPath,
+          turno: remTurno || '',
           es_nuevo_codigo: Boolean(rem.fuera_catalogo),
           fotos_locales: [],
           video_local: null,
@@ -326,6 +328,13 @@ export class HistorialModuleView {
     if (notifyTopbar) {
       await this.onStatsChange();
     }
+  }
+
+  renderTurnoBadge(turno) {
+    const clean = String(turno || '').trim();
+    if (!clean) return '';
+    const isNight = clean.toLowerCase().includes('noche');
+    return `<span class="turno-badge ${isNight ? 'is-night' : 'is-day'}">${isNight ? '🌙 Turno Noche' : '☀️ Turno Día'}</span>`;
   }
 
   isReportLevantada(rep) {
@@ -806,7 +815,7 @@ export class HistorialModuleView {
         const segText = segs
           .map(
             (s, sIdx) =>
-              `↳ #${sIdx + 1} (${formatFechaDDMMYYYY(s.fecha)} · ${s.estado_seguimiento || 'Seguimiento'}): ${s.comentario || ''}`
+              `↳ #${sIdx + 1} (${formatFechaDDMMYYYY(s.fecha)}${s.turno ? ` · ${s.turno}` : ''} · ${s.estado_seguimiento || 'Seguimiento'}): ${s.comentario || ''}`
           )
           .join('<br/>');
 
@@ -823,7 +832,7 @@ export class HistorialModuleView {
           <tr style="background:${idx % 2 === 1 ? '#F8FAFC' : '#FFFFFF'};">
             <td style="text-align:center; font-weight:bold;">${idx + 1}</td>
             <td style="font-weight:bold; color:#002B5C;">${this.escapeHtml(rep.codigo_equipo)}</td>
-            <td style="white-space:nowrap;">${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}${rep.hora_peru ? ` ${this.escapeHtml(rep.hora_peru)}` : ''}</td>
+            <td style="white-space:nowrap;">${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}${rep.hora_peru ? ` ${this.escapeHtml(rep.hora_peru)}` : ''}${rep.turno ? `<br/><small>${this.escapeHtml(rep.turno)}</small>` : ''}</td>
             <td>${this.escapeHtml(rep.tipo || 'Observación')}</td>
             <td style="background:${prioBg}; color:${prioFg}; font-weight:bold; text-align:center;">${this.escapeHtml(prioUpper)}</td>
             <td style="background:${statusBg}; color:${statusFg}; font-weight:bold; text-align:center;">${lev ? 'Levantada' : 'Activa'}</td>
@@ -1257,7 +1266,7 @@ export class HistorialModuleView {
                       : '';
                   return `
                 <div style="margin-top:4px; padding:4px 6px; background:#FFF7ED; border-left:3px solid #F26522; font-size:11px;">
-                  <strong>↳ ${this.escapeHtml(formatFechaDDMMYYYY(s.fecha))} (${this.escapeHtml(s.estado_seguimiento || 'Seguimiento')}):</strong>
+                  <strong>↳ ${this.escapeHtml(formatFechaDDMMYYYY(s.fecha))}${s.turno ? ` · ${this.escapeHtml(s.turno)}` : ''} (${this.escapeHtml(s.estado_seguimiento || 'Seguimiento')}):</strong>
                   ${this.escapeHtml(s.comentario || '')}
                   ${segPhotosHtml}
                 </div>
@@ -1265,15 +1274,19 @@ export class HistorialModuleView {
                 })
                 .join('');
 
+              const levSeg = lev ? segs[segs.length - 1] : null;
+              const turnoObsLine = rep.turno
+                ? `<br/><small style="color:#0369A1; font-weight:700;">${this.escapeHtml(rep.turno)}</small>`
+                : '';
               const levDateLine = lev
-                ? `<br/><small style="color:#15803D; font-weight:700;">Levantada: ${this.escapeHtml(formatFechaDDMMYYYY(this.getReportLevantadaDate(rep)))}</small>`
+                ? `<br/><small style="color:#15803D; font-weight:700;">Levantada: ${this.escapeHtml(formatFechaDDMMYYYY(this.getReportLevantadaDate(rep)))}${levSeg?.turno ? ` (${this.escapeHtml(levSeg.turno)})` : ''}</small>`
                 : '';
 
               return `
                 <tr>
                   <td>
                     <strong style="color:#002B5C;">${this.escapeHtml(rep.codigo_equipo)}</strong><br/>
-                    <span>${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}</span>${levDateLine}
+                    <span>${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}</span>${turnoObsLine}${levDateLine}
                   </td>
                   <td>
                     <img src="${thumbSrc}" alt="Evidencia" style="width:92px; height:62px; object-fit:cover; border:1px solid #94A3B8; border-radius:4px;" />
@@ -1436,8 +1449,10 @@ export class HistorialModuleView {
         grp.items.forEach((r) => {
           const segs = Array.isArray(r.seguimientos) ? r.seguimientos : [];
           const lastSeg = segs.length > 0 ? segs[segs.length - 1] : null;
-          const segNote = lastSeg?.comentario ? ` _(↳ ${lastSeg.comentario})_` : '';
-          lines.push(`  • [${String(r.prioridad || '').toUpperCase()}] ${r.observacion}${segNote}`);
+          const turnoObs = r.turno ? ` [${r.turno}]` : '';
+          const segTurno = lastSeg?.turno ? ` (${lastSeg.turno})` : '';
+          const segNote = lastSeg?.comentario ? ` _(↳${segTurno} ${lastSeg.comentario})_` : '';
+          lines.push(`  • [${String(r.prioridad || '').toUpperCase()}]${turnoObs} ${r.observacion}${segNote}`);
         });
       });
       lines.push('');
@@ -1451,8 +1466,10 @@ export class HistorialModuleView {
         grp.items.forEach((r) => {
           const segs = Array.isArray(r.seguimientos) ? r.seguimientos : [];
           const lastSeg = segs.length > 0 ? segs[segs.length - 1] : null;
-          const cierreNote = lastSeg?.comentario ? ` _(↳ ${lastSeg.comentario})_` : '';
-          lines.push(`  • ${r.observacion}${cierreNote}`);
+          const turnoObs = r.turno ? ` [Obs: ${r.turno}]` : '';
+          const segTurno = lastSeg?.turno ? ` (${lastSeg.turno})` : '';
+          const cierreNote = lastSeg?.comentario ? ` _(↳ Lev.${segTurno}: ${lastSeg.comentario})_` : '';
+          lines.push(`  •${turnoObs} ${r.observacion}${cierreNote}`);
         });
       });
     } else {
@@ -2161,6 +2178,7 @@ export class HistorialModuleView {
                     <div class="m6-col-equipo-wrap">
                       <span class="m6-equipo-code">${this.escapeHtml(rep.codigo_equipo)}</span>
                       <span class="m6-equipo-date">${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}</span>
+                      ${this.renderTurnoBadge(rep.turno)}
                       <span class="m6-equipo-cat">${this.escapeHtml(equipCat)}</span>
                     </div>
                   </td>
@@ -2231,6 +2249,7 @@ export class HistorialModuleView {
                                 <div class="m6-inline-followup ${segResolved ? 'is-resolved' : ''}">
                                   <div>
                                     <strong>↳ ${this.escapeHtml(formatFechaDDMMYYYY(seg.fecha))} (${this.escapeHtml(seg.estado_seguimiento || 'Sigue observación')}):</strong>
+                                    ${this.renderTurnoBadge(seg.turno)}
                                     <span>${this.escapeHtml(seg.comentario || '')}</span>
                                   </div>
                                   ${segThumbsHtml}
@@ -2326,6 +2345,7 @@ export class HistorialModuleView {
 
               <div class="m6-mobile-card-meta">
                 <span>📅 <strong>${formatFechaDDMMYYYY(rep.fecha)}</strong> (${rep.hora_peru || '--:--'})</span>
+                ${this.renderTurnoBadge(rep.turno)}
                 <span>👤 ${rep.creado_por_email || 'supervisor.mina@operacion.pe'}</span>
                 <span class="tech-only-inline">📱 ${rep.dispositivo || 'PWA Mina'}</span>
               </div>
@@ -2340,7 +2360,7 @@ export class HistorialModuleView {
                     ${seguimientos
                       .map((s, si) => {
                         const segPhotoCount = this.getFollowupPhotoEntries(rep, s, si).length;
-                        return `<div><strong>↳ ${formatFechaDDMMYYYY(s.fecha)} (${this.escapeHtml(s.estado_seguimiento)}):</strong> ${this.escapeHtml(s.comentario)}${segPhotoCount > 0 ? ` <span class="m6-seg-photo-badge">📷 ${segPhotoCount} foto(s)</span>` : ''}</div>`;
+                        return `<div><strong>↳ ${formatFechaDDMMYYYY(s.fecha)} (${this.escapeHtml(s.estado_seguimiento)}):</strong> ${this.renderTurnoBadge(s.turno)} ${this.escapeHtml(s.comentario)}${segPhotoCount > 0 ? ` <span class="m6-seg-photo-badge">📷 ${segPhotoCount} foto(s)</span>` : ''}</div>`;
                       })
                       .join('')}
                   </div>
@@ -2466,7 +2486,7 @@ export class HistorialModuleView {
             <!-- Metadatos del reporte -->
             <div class="m6-modal-meta-grid">
               <div><strong>Equipo:</strong> ${this.escapeHtml(rep.codigo_equipo)}</div>
-              <div><strong>Fecha:</strong> ${formatFechaDDMMYYYY(rep.fecha)} (${rep.hora_peru || '--:--'})</div>
+              <div><strong>Fecha:</strong> ${formatFechaDDMMYYYY(rep.fecha)} (${rep.hora_peru || '--:--'}) ${this.renderTurnoBadge(rep.turno)}</div>
               <div><strong>Tipo / Prioridad:</strong> ${this.escapeHtml(rep.tipo)} — Prioridad ${this.escapeHtml(rep.prioridad)}</div>
               <div class="tech-only-block"><strong>Dispositivo Emisor:</strong> ${this.escapeHtml(rep.dispositivo || 'PWA Mina')}</div>
             </div>
@@ -2483,7 +2503,7 @@ export class HistorialModuleView {
                     .map(
                       (s, i) => `
                     <div style="margin-top:0.3rem; font-size:0.86rem;">
-                      <strong>#${i + 1} (${formatFechaDDMMYYYY(s.fecha)} — ${this.escapeHtml(s.estado_seguimiento)}):</strong> ${this.escapeHtml(s.comentario)}
+                      <strong>#${i + 1} (${formatFechaDDMMYYYY(s.fecha)} — ${this.escapeHtml(s.estado_seguimiento)}):</strong> ${this.renderTurnoBadge(s.turno)} ${this.escapeHtml(s.comentario)}
                     </div>
                   `
                     )

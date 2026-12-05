@@ -12,6 +12,7 @@ import { formatBytes, getStorageUsageEstimate } from '../../db/storageManager.js
 import {
   getFechaHoyPeru,
   getHoraActualPeru,
+  getTurnoActualPeru,
   esFechaValida,
   formatFechaDDMMYYYY,
   formatDiasTranscurridos
@@ -72,6 +73,7 @@ export class CapturaReporteView {
       nuevo_codigo_input: '',
       nueva_categoria_input: '',
       fecha: getFechaHoyPeru(),
+      turno: getTurnoActualPeru(),
       tipo: 'Observación',
       prioridad: 'Alta',
       calidad_compresion: 'estandar',
@@ -284,6 +286,13 @@ export class CapturaReporteView {
         </button>
       </div>
     `;
+  }
+
+  renderTurnoBadge(turno) {
+    const clean = String(turno || '').trim();
+    if (!clean) return '';
+    const isNight = clean.toLowerCase().includes('noche');
+    return `<span class="turno-badge ${isNight ? 'is-night' : 'is-day'}">${isNight ? '🌙 Turno Noche' : '☀️ Turno Día'}</span>`;
   }
 
   renderTableAudioPill(audioItem) {
@@ -526,7 +535,7 @@ export class CapturaReporteView {
                 const remotePaths = Array.isArray(rem.fotos)
                   ? rem.fotos
                   : existingLoc.fotos_rutas || [];
-                const { videoPath: remVideoPath, audioPath: remAudioPath, audioDurationSec } =
+                const { videoPath: remVideoPath, audioPath: remAudioPath, audioDurationSec, turno: remTurno } =
                   unpackVideoAudioField(rem.video);
                 const [hydratedPhotos, hydratedAudio, mergedSegs] = await Promise.all([
                   this.hydratePhotoList(
@@ -545,6 +554,7 @@ export class CapturaReporteView {
                   ...existingLoc,
                   ...rem,
                   video: remVideoPath,
+                  turno: remTurno || existingLoc.turno || '',
                   video_ruta: remVideoPath || existingLoc.video_ruta || null,
                   fotos_locales: hydratedPhotos,
                   video_local: existingLoc.video_local || null,
@@ -559,7 +569,7 @@ export class CapturaReporteView {
               } else {
                 // Reporte creado en otro celular o PC: firmar URLs en paralelo (con caché en memoria)
                 const remotePaths = Array.isArray(rem.fotos) ? rem.fotos : [];
-                const { videoPath: remVideoPath, audioPath: remAudioPath, audioDurationSec } =
+                const { videoPath: remVideoPath, audioPath: remAudioPath, audioDurationSec, turno: remTurno } =
                   unpackVideoAudioField(rem.video);
                 const [cloudPhotos, cloudAudio, cloudSegs] = await Promise.all([
                   this.hydratePhotoList(remotePaths, [], rem.calidad_compresion),
@@ -570,6 +580,7 @@ export class CapturaReporteView {
                 mergedMap.set(rem.id, {
                   ...rem,
                   video: remVideoPath,
+                  turno: remTurno || '',
                   video_ruta: remVideoPath,
                   es_nuevo_codigo: Boolean(rem.fuera_catalogo),
                   fotos_locales: cloudPhotos,
@@ -884,6 +895,7 @@ export class CapturaReporteView {
         seguimientosIntegrados.push({
           id: extra.id || crypto.randomUUID(),
           fecha: extra.fecha || this.form.fecha,
+          turno: extra.turno || this.form.turno || getTurnoActualPeru(),
           estado_seguimiento: extra.estado_seguimiento || 'Sigue observación',
           comentario: extra.comentario.trim() || 'Seguimiento registrado en campo.',
           fotos_locales: extra.fotos_locales,
@@ -900,6 +912,7 @@ export class CapturaReporteView {
       codigo_equipo: codigo,
       es_nuevo_codigo,
       fecha: this.form.fecha,
+      turno: this.form.turno || getTurnoActualPeru(),
       tipo: this.form.tipo,
       prioridad: this.form.prioridad,
       observacion: this.form.observacion.trim(),
@@ -930,6 +943,7 @@ export class CapturaReporteView {
         codigo_equipo: codigo,
         es_nuevo_codigo: false,
         fecha: ind.fecha || this.form.fecha,
+        turno: ind.turno || this.form.turno || getTurnoActualPeru(),
         tipo: this.form.tipo,
         prioridad: this.form.prioridad,
         observacion: ind.comentario.trim(),
@@ -960,6 +974,7 @@ export class CapturaReporteView {
     this.form.audio_local = null;
     this.form.observaciones_adicionales = [];
     this.form.fecha = getFechaHoyPeru();
+    this.form.turno = getTurnoActualPeru();
 
     await this.reloadData({ skipCloudFetch: true });
     this.setBanner(
@@ -1025,6 +1040,7 @@ export class CapturaReporteView {
       reporteId,
       editSegIndex = null,
       fecha,
+      turno = '',
       estado_seguimiento,
       comentario,
       fotos_locales,
@@ -1079,6 +1095,7 @@ export class CapturaReporteView {
           ...prevSeg,
           id: prevSeg.id || crypto.randomUUID(),
           fecha: fecha || prevSeg.fecha || getFechaHoyPeru(),
+          turno: turno || prevSeg.turno || getTurnoActualPeru(),
           estado_seguimiento:
             estado_seguimiento || prevSeg.estado_seguimiento || 'Sigue observación',
           comentario: comentario.trim(),
@@ -1093,6 +1110,7 @@ export class CapturaReporteView {
         reporte.seguimientos.push({
           id: crypto.randomUUID(),
           fecha: fecha || getFechaHoyPeru(),
+          turno: turno || getTurnoActualPeru(),
           estado_seguimiento: estado_seguimiento || 'Sigue observación',
           comentario: comentario.trim(),
           fotos_locales: nextFotosLocales,
@@ -1253,6 +1271,7 @@ export class CapturaReporteView {
       reporteId,
       codigo_equipo,
       fecha,
+      turno = '',
       tipo,
       prioridad,
       observacion,
@@ -1288,6 +1307,7 @@ export class CapturaReporteView {
 
       reporte.codigo_equipo = normalizeEquipmentCode(codigo_equipo) || reporte.codigo_equipo;
       reporte.fecha = fecha;
+      reporte.turno = turno || '';
       reporte.tipo = tipo || 'Observación';
       reporte.prioridad = prioridad || 'Media';
       reporte.observacion = observacion.trim();
@@ -1655,6 +1675,14 @@ export class CapturaReporteView {
                 <select id="select-tipo" class="select-mine">
                   <option value="Observación" ${this.form.tipo === 'Observación' ? 'selected' : ''}>🔍 Observación</option>
                   <option value="Reporte" ${this.form.tipo === 'Reporte' ? 'selected' : ''}>📄 Reporte</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="select-turno">Turno de Registro *</label>
+                <select id="select-turno" class="select-mine">
+                  <option value="Turno Día" ${this.form.turno === 'Turno Día' ? 'selected' : ''}>☀️ Turno Día</option>
+                  <option value="Turno Noche" ${this.form.turno === 'Turno Noche' ? 'selected' : ''}>🌙 Turno Noche</option>
                 </select>
               </div>
             </div>
@@ -2155,6 +2183,7 @@ export class CapturaReporteView {
             <div class="equip-date-box">
               <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">📌 Fecha Inicial</div>
               <div style="font-size:0.96rem; font-weight:900; margin-top:0.12rem; white-space:nowrap;">📅 ${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}</div>
+              ${this.renderTurnoBadge(rep.turno)}
             </div>
             <span class="tech-only-inline" style="font-size:0.75rem; color:var(--text-muted);">
               ID: ${this.escapeHtml(rep.id.slice(0, 8))}
@@ -2341,6 +2370,7 @@ export class CapturaReporteView {
             <div style="font-size:0.96rem; font-weight:900; white-space:nowrap;">
               📅 ${this.escapeHtml(formatFechaDDMMYYYY(seg.fecha))}
             </div>
+            ${this.renderTurnoBadge(seg.turno)}
             <span
               class="elapsed-days-badge ${isResolvedSeg ? 'is-resolved' : ''}"
               title="Días transcurridos desde ${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))} hasta ${this.escapeHtml(formatFechaDDMMYYYY(seg.fecha))}"
@@ -2925,6 +2955,16 @@ export class CapturaReporteView {
             </div>
 
             <div class="field-group">
+              <label class="field-label" for="modal-seg-turno">${
+                isResolveMode ? 'Turno de Levantamiento *' : 'Turno del Seguimiento *'
+              }</label>
+              <select id="modal-seg-turno" class="select-mine" ${isBusy ? 'disabled' : ''}>
+                <option value="Turno Día" ${m.turno === 'Turno Día' ? 'selected' : ''}>☀️ Turno Día</option>
+                <option value="Turno Noche" ${m.turno === 'Turno Noche' ? 'selected' : ''}>🌙 Turno Noche</option>
+              </select>
+            </div>
+
+            <div class="field-group">
               <label class="field-label">Estado de la Observación</label>
               ${
                 !isEditMode && isResolveMode
@@ -3215,6 +3255,15 @@ export class CapturaReporteView {
               <select id="edit-tipo" class="select-mine" ${isBusy ? 'disabled' : ''}>
                 <option value="Observación" ${m.tipo === 'Observación' ? 'selected' : ''}>🔍 Observación</option>
                 <option value="Reporte" ${m.tipo === 'Reporte' ? 'selected' : ''}>📄 Reporte</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="edit-turno">Turno de Registro</label>
+              <select id="edit-turno" class="select-mine" ${isBusy ? 'disabled' : ''}>
+                <option value="" ${!m.turno ? 'selected' : ''}>— Sin especificar —</option>
+                <option value="Turno Día" ${m.turno === 'Turno Día' ? 'selected' : ''}>☀️ Turno Día</option>
+                <option value="Turno Noche" ${m.turno === 'Turno Noche' ? 'selected' : ''}>🌙 Turno Noche</option>
               </select>
             </div>
 
@@ -3574,6 +3623,13 @@ export class CapturaReporteView {
       });
     }
 
+    const selectTurno = this.rootEl.querySelector('#select-turno');
+    if (selectTurno) {
+      selectTurno.addEventListener('change', (e) => {
+        this.form.turno = e.target.value;
+      });
+    }
+
     const selectPrioridad = this.rootEl.querySelector('#select-prioridad');
     if (selectPrioridad) {
       selectPrioridad.addEventListener('change', (e) => {
@@ -3870,6 +3926,7 @@ export class CapturaReporteView {
         editSegIndex: null,
         codigo_equipo: rep.codigo_equipo,
         fecha: getFechaHoyPeru(),
+        turno: getTurnoActualPeru(),
         estado_seguimiento:
           mode === 'levantada' ? 'Observación Levantada' : 'Sigue observación',
         comentario: '',
@@ -3911,6 +3968,7 @@ export class CapturaReporteView {
           editSegIndex: segIdx,
           codigo_equipo: rep.codigo_equipo,
           fecha: seg.fecha || getFechaHoyPeru(),
+          turno: seg.turno || getTurnoActualPeru(),
           estado_seguimiento: seg.estado_seguimiento || 'Sigue observación',
           comentario: seg.comentario || '',
           fotos_locales: Array.isArray(seg.fotos_locales)
@@ -4018,6 +4076,7 @@ export class CapturaReporteView {
           reporteId: rep.id,
           codigo_equipo: rep.codigo_equipo,
           fecha: rep.fecha,
+          turno: rep.turno || '',
           tipo: rep.tipo || 'Observación',
           prioridad: rep.prioridad || 'Media',
           observacion: rep.observacion || '',
@@ -4067,6 +4126,9 @@ export class CapturaReporteView {
     });
     this.rootEl.querySelector('#edit-tipo')?.addEventListener('change', (e) => {
       if (this.editReportModal) this.editReportModal.tipo = e.target.value;
+    });
+    this.rootEl.querySelector('#edit-turno')?.addEventListener('change', (e) => {
+      if (this.editReportModal) this.editReportModal.turno = e.target.value;
     });
     this.rootEl.querySelector('#edit-prioridad')?.addEventListener('change', (e) => {
       if (this.editReportModal) this.editReportModal.prioridad = e.target.value;
@@ -4456,6 +4518,9 @@ export class CapturaReporteView {
     });
     this.rootEl.querySelector('#modal-seg-estado')?.addEventListener('change', (e) => {
       if (this.followupModal) this.followupModal.estado_seguimiento = e.target.value;
+    });
+    this.rootEl.querySelector('#modal-seg-turno')?.addEventListener('change', (e) => {
+      if (this.followupModal) this.followupModal.turno = e.target.value;
     });
     this.rootEl.querySelector('#modal-seg-comentario')?.addEventListener('input', (e) => {
       if (this.followupModal) {
