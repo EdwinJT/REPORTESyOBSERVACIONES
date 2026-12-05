@@ -299,7 +299,7 @@ export class AppController {
             <div class="brand-icon">⛏️</div>
             <div>
               <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <h1 class="brand-title">REPORTES Y OBSERVACIONES DE EQUIPOS MINEROS</h1>
+                <h1 class="brand-title">REPORTES Y OBSERVACIONES DE EQUIPOS</h1>
                 <span
                   id="badge-active-view-mode"
                   style="font-size:0.73rem; font-weight:800; padding:0.18rem 0.55rem; border-radius:999px; ${
