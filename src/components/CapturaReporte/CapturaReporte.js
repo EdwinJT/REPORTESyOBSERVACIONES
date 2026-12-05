@@ -618,15 +618,17 @@ export class CapturaReporteView {
       this.filtroEquipo = 'TODOS';
     }
     this.reportes = cleanedReports.sort((a, b) => {
-      const codeCmp = String(a.codigo_equipo || '').localeCompare(
+      const dateCmp = String(b.fecha || '').localeCompare(String(a.fecha || ''));
+      if (dateCmp !== 0) return dateCmp;
+      const createdCmp = String(b.creado_en || '').localeCompare(String(a.creado_en || ''));
+      if (createdCmp !== 0) return createdCmp;
+      const timeCmp = String(b.hora_peru || '').localeCompare(String(a.hora_peru || ''));
+      if (timeCmp !== 0) return timeCmp;
+      return String(a.codigo_equipo || '').localeCompare(
         String(b.codigo_equipo || ''),
         'es',
         { numeric: true, sensitivity: 'base' }
       );
-      if (codeCmp !== 0) return codeCmp;
-      const dateCmp = String(a.fecha || '').localeCompare(String(b.fecha || ''));
-      if (dateCmp !== 0) return dateCmp;
-      return String(a.creado_en || '').localeCompare(String(b.creado_en || ''));
     });
     const storageEst = await getStorageUsageEstimate();
     const pendientes = rawLocal.filter((r) => r.estado === 'pendiente' || r.estado === 'error').length;

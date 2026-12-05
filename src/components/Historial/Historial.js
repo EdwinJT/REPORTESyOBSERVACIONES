@@ -369,9 +369,11 @@ export class HistorialModuleView {
       .map(([codigo, items]) => ({
         codigo,
         items: items.sort((a, b) => {
-          const pDiff = (prioRank[a.prioridad] || 9) - (prioRank[b.prioridad] || 9);
-          if (pDiff !== 0) return pDiff;
-          return String(a.fecha || '').localeCompare(String(b.fecha || ''));
+          const dateCmp = String(b.fecha || '').localeCompare(String(a.fecha || ''));
+          if (dateCmp !== 0) return dateCmp;
+          const createdCmp = String(b.creado_en || '').localeCompare(String(a.creado_en || ''));
+          if (createdCmp !== 0) return createdCmp;
+          return (prioRank[a.prioridad] || 9) - (prioRank[b.prioridad] || 9);
         })
       }));
   }
@@ -496,9 +498,11 @@ export class HistorialModuleView {
           { numeric: true, sensitivity: 'base' }
         );
         if (eqCmp !== 0) return eqCmp;
-        const pDiff = (prioRank[a.prioridad] || 9) - (prioRank[b.prioridad] || 9);
-        if (pDiff !== 0) return pDiff;
-        return String(a.fecha || '').localeCompare(String(b.fecha || ''));
+        const dateCmp = String(b.fecha || '').localeCompare(String(a.fecha || ''));
+        if (dateCmp !== 0) return dateCmp;
+        const createdCmp = String(b.creado_en || '').localeCompare(String(a.creado_en || ''));
+        if (createdCmp !== 0) return createdCmp;
+        return (prioRank[a.prioridad] || 9) - (prioRank[b.prioridad] || 9);
       }
       if (sortBy === 'fecha') {
         const dateCmp = String(b.fecha || '').localeCompare(String(a.fecha || ''));
@@ -511,7 +515,9 @@ export class HistorialModuleView {
       if (aLev !== bLev) return aLev ? 1 : -1;
       const pDiff = (prioRank[a.prioridad] || 9) - (prioRank[b.prioridad] || 9);
       if (pDiff !== 0) return pDiff;
-      return String(b.fecha || '').localeCompare(String(a.fecha || ''));
+      const dateCmp = String(b.fecha || '').localeCompare(String(a.fecha || ''));
+      if (dateCmp !== 0) return dateCmp;
+      return String(b.creado_en || '').localeCompare(String(a.creado_en || ''));
     });
   }
 
