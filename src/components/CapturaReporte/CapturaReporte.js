@@ -1532,7 +1532,7 @@ export class CapturaReporteView {
         <section class="section-panel section-panel-equipos" aria-label="Cuadro de Códigos de Equipos Creados">
           <div class="section-header">
             <div>
-              <h2 class="section-title">🚜 1. Cuadro de Códigos de Equipos Creados</h2>
+              <h2 class="section-title"><span class="step-pill-v11">PASO 1</span> 🚜 1. Cuadro de Códigos de Equipos Creados</h2>
               <p class="brand-subtitle">
                 Toca cualquier código para <strong>filtrar la tabla inferior</strong> por ese equipo y <strong>preseleccionarlo</strong> automáticamente en "Nuevo Reporte".
               </p>
@@ -1594,7 +1594,7 @@ export class CapturaReporteView {
         >
           <div class="section-header">
             <div>
-              <h2 class="section-title">📝 2. Panel de Creación de Reporte ("Nuevo Reporte")</h2>
+              <h2 class="section-title"><span class="step-pill-v11">PASO 2</span> 📝 2. Panel de Creación de Reporte ("Nuevo Reporte")</h2>
             </div>
             <button
               type="button"
@@ -1612,6 +1612,7 @@ export class CapturaReporteView {
           <div class="form-grid">
             <!-- Tarjeta 1: Código de Equipo + Crear Nuevo -->
             <div class="field-group">
+              <div class="sub-box-title-v11"><span>A. Equipo y Registro</span></div>
               <div>
                 <label class="field-label" for="select-codigo-equipo">
                   <span>Código de Equipo (Lista Desplegable) *</span>
@@ -1655,19 +1656,30 @@ export class CapturaReporteView {
               </div>
             </div>
 
-            <!-- Tarjeta 2: Fecha + Tipo -->
+            <!-- Tarjeta 2: Fecha + Tipo + Turno -->
             <div class="field-group">
-              <div>
-                <label class="field-label" for="input-fecha-peru">
-                  <span>Fecha *</span>
-                  <span id="form-fecha-display" style="font-size:0.86rem; color:var(--accent-blue);">${this.escapeHtml(formatFechaDDMMYYYY(this.form.fecha))}</span>
-                </label>
-                <input
-                  type="date"
-                  id="input-fecha-peru"
-                  class="input-mine"
-                  value="${this.escapeHtml(this.form.fecha)}"
-                />
+              <div class="sub-box-title-v11"><span>B. Fecha, Turno y Tipo</span></div>
+              <div class="form-pair-2col">
+                <div>
+                  <label class="field-label" for="input-fecha-peru">
+                    <span>Fecha *</span>
+                    <span id="form-fecha-display" style="font-size:0.86rem; color:var(--accent-blue);">${this.escapeHtml(formatFechaDDMMYYYY(this.form.fecha))}</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="input-fecha-peru"
+                    class="input-mine"
+                    value="${this.escapeHtml(this.form.fecha)}"
+                  />
+                </div>
+
+                <div>
+                  <label class="field-label" for="select-turno">Turno *</label>
+                  <select id="select-turno" class="select-mine">
+                    <option value="Turno Día" ${this.form.turno === 'Turno Día' ? 'selected' : ''}>☀️ Turno Día</option>
+                    <option value="Turno Noche" ${this.form.turno === 'Turno Noche' ? 'selected' : ''}>🌙 Turno Noche</option>
+                  </select>
+                </div>
               </div>
 
               <div>
@@ -1677,18 +1689,11 @@ export class CapturaReporteView {
                   <option value="Reporte" ${this.form.tipo === 'Reporte' ? 'selected' : ''}>📄 Reporte</option>
                 </select>
               </div>
-
-              <div>
-                <label class="field-label" for="select-turno">Turno de Registro *</label>
-                <select id="select-turno" class="select-mine">
-                  <option value="Turno Día" ${this.form.turno === 'Turno Día' ? 'selected' : ''}>☀️ Turno Día</option>
-                  <option value="Turno Noche" ${this.form.turno === 'Turno Noche' ? 'selected' : ''}>🌙 Turno Noche</option>
-                </select>
-              </div>
             </div>
 
             <!-- Tarjeta 3: Prioridad + Calidad de Compresión de Foto -->
             <div class="field-group">
+              <div class="sub-box-title-v11"><span>C. Prioridad y Calidad</span></div>
               <div>
                 <label class="field-label" for="select-prioridad">Prioridad *</label>
                 <select id="select-prioridad" class="select-mine">
@@ -1719,6 +1724,7 @@ export class CapturaReporteView {
 
           <!-- Captura Multimedia Inicial (1 a 5 fotos + 1 video corto opcional + 1 audio opcional) -->
           <div class="media-capture-box">
+            <div class="sub-box-title-v11"><span>D. Evidencia Multimedia</span></div>
             <div class="field-label" style="margin-bottom: 0.65rem;">
               <span>📸 Multimedia Inicial del Reporte: Fotos (${this.form.fotos_locales.length} / 5 obligatorias), Video Opcional (${this.form.video_local ? '1 / 1' : '0 / 1'}) y Audio Opcional (${this.form.audio_local ? '1 / 1' : '0 / 1'})</span>
               ${this.isCompressing ? `<span style="color:var(--accent-amber)">⏳ Comprimiendo imagen...</span>` : ''}
@@ -1850,6 +1856,7 @@ export class CapturaReporteView {
 
           <!-- Observación Principal y botón "+ Agregar otra observación" -->
           <div class="field-group" style="margin-top: 1rem;">
+            <div class="sub-box-title-v11"><span>E. Observación Principal / Hallazgo</span></div>
             <label class="field-label" for="textarea-observacion">
               <span>📌 Observación Principal / Hallazgo en Campo * <span class="required-comment-hint">(Obligatorio — sin comentario no se guardará)</span></span>
             </label>
@@ -2004,6 +2011,7 @@ export class CapturaReporteView {
           <div class="section-header">
             <div>
               <h2 class="section-title">
+                <span class="step-pill-v11">PASO 3</span>
                 ${
                   this.vistaTabla === 'levantadas'
                     ? `✅ 3. Observaciones Levantadas (${
@@ -2104,7 +2112,7 @@ export class CapturaReporteView {
             </button>
           </div>
 
-          <div class="table-responsive">
+          <div class="table-responsive m1-desktop-table-wrap">
             <table class="operational-table report-main-table">
               <thead>
                 <tr>
@@ -2133,6 +2141,22 @@ export class CapturaReporteView {
                 }
               </tbody>
             </table>
+          </div>
+
+          <div class="m1-mobile-cards-list">
+            ${
+              reportesVisibles.length === 0
+                ? `
+              <div class="m1-mobile-empty">
+                ${
+                  this.vistaTabla === 'levantadas'
+                    ? 'No hay observaciones levantadas para el filtro seleccionado.'
+                    : 'No hay observaciones activas pendientes para el filtro seleccionado. Usa el panel superior para registrar una nueva o revisa la pestaña "✅ Observaciones Levantadas".'
+                }
+              </div>
+            `
+                : reportesVisibles.map((rep, repIdx) => this.renderReportMobileCard(rep, repIdx)).join('')
+            }
           </div>
         </section>
       </div>
@@ -2467,6 +2491,200 @@ export class CapturaReporteView {
       .join('');
 
     return `${initialRowHtml}${followupRowsHtml}`;
+  }
+
+  renderReportMobileCard(rep, repIdx = 0) {
+    const seguimientos = Array.isArray(rep.seguimientos) ? rep.seguimientos : [];
+    const isReportLevantada = this.isReportLevantada(rep);
+    const prioClass =
+      rep.prioridad === 'Alta'
+        ? 'badge-alta'
+        : rep.prioridad === 'Media'
+          ? 'badge-media'
+          : 'badge-baja';
+
+    const thumbsHtml = (rep.fotos_locales || [])
+      .map((f, fIdx) => {
+        const url = this.getPhotoDisplayUrl(f);
+        const remotePath =
+          f.ruta_remota ||
+          (Array.isArray(rep.fotos_rutas) ? rep.fotos_rutas[fIdx] : '') ||
+          (Array.isArray(rep.fotos) ? rep.fotos[fIdx] : '') ||
+          '';
+        return `
+          <img
+            src="${url}"
+            alt="Miniatura inicial ${fIdx + 1}"
+            class="table-thumb m1-card-thumb"
+            data-open-viewer="${this.escapeHtml(rep.id)}"
+            data-viewer-seg="null"
+            data-viewer-idx="${fIdx}"
+            ${remotePath ? `data-remote-path="${this.escapeHtml(remotePath)}"` : ''}
+          />
+        `;
+      })
+      .join('');
+
+    const segsHtml = seguimientos
+      .map((seg, sIdx) => {
+        const isResolvedSeg = this.isSegLevantada(seg);
+        const segFotos = seg.fotos_locales || [];
+        const segThumbsHtml = segFotos
+          .map((f, fIdx) => {
+            const url = this.getPhotoDisplayUrl(f);
+            const remotePath =
+              f.ruta_remota || (Array.isArray(seg.fotos) ? seg.fotos[fIdx] : '') || '';
+            return `
+              <img
+                src="${url}"
+                alt="Miniatura seg ${fIdx + 1}"
+                class="table-thumb m1-card-seg-thumb"
+                data-open-viewer="${this.escapeHtml(rep.id)}"
+                data-viewer-seg="${sIdx}"
+                data-viewer-idx="${fIdx}"
+                ${remotePath ? `data-remote-path="${this.escapeHtml(remotePath)}"` : ''}
+              />
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="m1-seg-strip ${isResolvedSeg ? 'is-resolved' : ''}">
+            <div class="m1-seg-strip-hdr">
+              <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                <span class="m1-seg-title ${isResolvedSeg ? 'is-resolved' : ''}">
+                  ${isResolvedSeg ? `↳ ✅ Levantada (#${sIdx + 1})` : `↳ Seguimiento #${sIdx + 1}`}
+                </span>
+                <span class="m1-seg-date">📅 ${this.escapeHtml(formatFechaDDMMYYYY(seg.fecha))}</span>
+                <span class="elapsed-days-badge ${isResolvedSeg ? 'is-resolved' : ''}" style="font-size:0.74rem; padding:0.12rem 0.42rem;">
+                  ⏱️ ${this.escapeHtml(formatDiasTranscurridos(rep.fecha, seg.fecha))}
+                </span>
+                ${this.renderTurnoBadge(seg.turno)}
+              </div>
+              <div class="obs-actions-right">
+                <button
+                  type="button"
+                  class="btn-mine btn-sm-mine btn-secondary btn-icon-square"
+                  data-edit-followup="${this.escapeHtml(rep.id)}"
+                  data-seg-idx="${sIdx}"
+                  aria-label="Editar seguimiento"
+                >✏️</button>
+                <button
+                  type="button"
+                  class="btn-mine btn-sm-mine btn-danger btn-icon-square"
+                  data-delete-followup="${this.escapeHtml(rep.id)}"
+                  data-seg-idx="${sIdx}"
+                  aria-label="Borrar seguimiento"
+                >🗑️</button>
+              </div>
+            </div>
+            <div style="font-size:0.88rem; margin-top:0.2rem;">${this.escapeHtml(seg.comentario)}</div>
+            ${this.renderTableAudioPill(seg.audio_local)}
+            ${segFotos.length > 0 ? `<div class="preview-strip" style="margin-top:0.35rem;">${segThumbsHtml}</div>` : ''}
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <article class="m1-obs-card ${isReportLevantada ? 'is-resolved' : ''}" data-mobile-report-id="${this.escapeHtml(rep.id)}" data-idx="${repIdx}">
+        <div class="m1-obs-card-top">
+          <div class="m1-obs-card-hdr">
+            <button
+              type="button"
+              class="btn-mine btn-sm-mine btn-primary m1-card-eq-btn"
+              data-filter-code="${this.escapeHtml(rep.codigo_equipo)}"
+              title="Filtrar por este equipo"
+            >
+              🚜 ${this.escapeHtml(rep.codigo_equipo)}
+            </button>
+            <div class="m1-obs-card-badges">
+              ${this.renderTurnoBadge(rep.turno)}
+              <span class="badge badge-prio-pill ${prioClass}">
+                <span class="prio-dot" aria-hidden="true">●</span> ${this.escapeHtml((rep.prioridad || 'Media').toUpperCase())}
+              </span>
+            </div>
+          </div>
+
+          <div class="m1-obs-card-meta">
+            <span>📅 <strong>${this.escapeHtml(formatFechaDDMMYYYY(rep.fecha))}</strong></span>
+            <span>${rep.tipo === 'Observación' ? '🔍' : '📄'} ${this.escapeHtml(rep.tipo)}</span>
+            <span>${rep.sincronizado_en_nube_real ? '☁️ En nube' : '⏳ Pendiente'}</span>
+          </div>
+
+          <div class="m1-obs-card-body">
+            <div class="preview-strip">${thumbsHtml}</div>
+            <div class="m1-obs-card-text">
+              <div style="font-size:0.93rem; font-weight:700;">${this.escapeHtml(rep.observacion)}</div>
+              ${this.renderTableAudioPill(rep.audio_local)}
+            </div>
+          </div>
+
+          <div class="obs-actions-row">
+            <div class="obs-actions-left">
+              <button
+                type="button"
+                class="btn-mine btn-sm-mine btn-obs-action"
+                data-open-followup-modal="${this.escapeHtml(rep.id)}"
+              >
+                + Seg. (↳)
+              </button>
+              ${
+                !isReportLevantada
+                  ? `
+                <button
+                  type="button"
+                  class="btn-mine btn-sm-mine btn-success btn-obs-action"
+                  data-open-resolve-modal="${this.escapeHtml(rep.id)}"
+                >
+                  ✅ Levantar
+                </button>
+              `
+                  : `<span class="badge badge-resolved">✅ Levantada</span>`
+              }
+            </div>
+            <div class="obs-actions-right">
+              <button
+                type="button"
+                class="btn-mine btn-sm-mine btn-secondary btn-icon-square"
+                data-open-edit-modal="${this.escapeHtml(rep.id)}"
+                aria-label="Editar observación"
+              >✏️</button>
+              <button
+                type="button"
+                class="btn-mine btn-sm-mine btn-danger btn-icon-square"
+                data-request-delete-report="${this.escapeHtml(rep.id)}"
+                aria-label="Borrar observación"
+              >🗑️</button>
+            </div>
+          </div>
+
+          ${
+            isReportLevantada
+              ? `
+            <div class="reopen-observation-box">
+              <label class="reopen-label">¿Reabrir o devolver al Panel Principal?</label>
+              <div class="reopen-controls-row">
+                <select class="select-mine select-sm-reopen" data-reopen-state-select="${this.escapeHtml(rep.id)}">
+                  <option value="Sigue observación">⚠️ Sigue observación</option>
+                  <option value="En monitoreo">🛠️ En monitoreo</option>
+                </select>
+                <button
+                  type="button"
+                  class="btn-mine btn-sm-mine btn-primary"
+                  data-reopen-report-btn="${this.escapeHtml(rep.id)}"
+                >
+                  ↩️ Cambiar Estado y Volver
+                </button>
+              </div>
+            </div>
+          `
+              : ''
+          }
+        </div>
+        ${segsHtml}
+      </article>
+    `;
   }
 
   initViewerDrawCanvas() {
@@ -4028,7 +4246,9 @@ export class CapturaReporteView {
     this.rootEl.querySelectorAll('[data-reopen-report-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const repId = btn.getAttribute('data-reopen-report-btn');
-        const sel = this.rootEl.querySelector(`[data-reopen-state-select="${repId}"]`);
+        const sel =
+          btn.closest('.reopen-observation-box')?.querySelector('[data-reopen-state-select]') ||
+          this.rootEl.querySelector(`[data-reopen-state-select="${repId}"]`);
         const nuevoEstado = sel ? sel.value : 'Sigue observación';
         this.handleReopenResolvedReport(repId, nuevoEstado);
       });
