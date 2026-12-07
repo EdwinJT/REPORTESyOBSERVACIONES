@@ -4627,7 +4627,7 @@ body.theme-night .table-audio-label {
 }
 
 .design-ver-btn.active {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
 }
@@ -4769,10 +4769,6 @@ body.theme-night .m6-seg-photo-badge {
    ========================================================================== */
 
 body.design-v1-1 {
-  --stracon-orange: #0284C7;
-  --stracon-orange-bright: #38BDF8;
-  --stracon-orange-dark: #0369A1;
-  --accent-amber: #0369A1;
   --bg-page: #C7D3E1;
   --bg-panel: #FFFFFF;
   --bg-card: #F1F5F9;
@@ -4783,10 +4779,6 @@ body.design-v1-1 {
 }
 
 body.design-v1-1.theme-night {
-  --stracon-orange: #38BDF8;
-  --stracon-orange-bright: #38BDF8;
-  --stracon-orange-dark: #0284C7;
-  --accent-amber: #38BDF8;
   --bg-page: #030912;
   --bg-panel: #0E1D30;
   --bg-card: #142842;
@@ -4799,7 +4791,7 @@ body.design-v1-1.theme-night {
 /* Topbar depurada 1.1 */
 body.design-v1-1 .topbar {
   background: #002B5C;
-  border-bottom: 3px solid #38BDF8;
+  border-bottom: 3px solid #F26522;
   padding: 0.58rem 1.25rem;
   box-shadow: 0 3px 12px rgba(0, 20, 45, 0.24);
 }
@@ -4809,11 +4801,11 @@ body.design-v1-1.theme-night .topbar {
 }
 
 body.design-v1-1 .brand-icon {
-  background: linear-gradient(135deg, #38BDF8, #0284C7);
+  background: linear-gradient(135deg, #FF7A1A, #F26522);
   color: #FFFFFF;
   border: none;
   border-radius: 9px;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+  box-shadow: 0 2px 8px rgba(242, 101, 34, 0.4);
 }
 
 body.design-v1-1 .status-pill {
@@ -4848,15 +4840,15 @@ body.design-v1-1.theme-night .btn-mine {
 }
 
 body.design-v1-1 .btn-primary {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
-  border-color: #0369A1;
+  border-color: #D95314;
   font-weight: 800;
 }
 
 body.design-v1-1 .btn-primary:hover:not(:disabled) {
-  background: #0369A1;
-  border-color: #075985;
+  background: #D95314;
+  border-color: #C2410C;
   color: #FFFFFF;
 }
 
@@ -4868,7 +4860,7 @@ body.design-v1-1 .btn-secondary {
 
 body.design-v1-1 .btn-secondary:hover:not(:disabled) {
   background: #F8FAFC;
-  border-color: #0284C7;
+  border-color: #F26522;
   color: #002B5C;
 }
 
@@ -4933,7 +4925,7 @@ body.design-v1-1.view-mode-operativo .module-tab-badge {
 }
 
 body.design-v1-1.view-mode-operativo .module-tab-btn.active .module-tab-badge {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
 }
 
@@ -4976,13 +4968,13 @@ body.design-v1-1.theme-night .sub-box-title-v11 {
 }
 
 body.design-v1-1 .media-capture-box .sub-box-title-v11 {
-  color: #0369A1;
-  border-bottom-color: #7DD3FC;
+  color: #C2410C;
+  border-bottom-color: #FDBA74;
 }
 
 body.design-v1-1.theme-night .media-capture-box .sub-box-title-v11 {
-  color: #7DD3FC;
-  border-bottom-color: #0369A1;
+  color: #FDBA74;
+  border-bottom-color: #9A3412;
 }
 
 /* Paneles diferenciados con identidad visual propia (PASO 1, PASO 2, PASO 3) */
@@ -5027,7 +5019,7 @@ body.design-v1-1 .section-panel-equipos .section-header .brand-subtitle {
 }
 
 body.design-v1-1 .section-panel-equipos .step-pill-v11 {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
 }
 
@@ -5038,47 +5030,47 @@ body.design-v1-1 .section-panel-equipos .section-header .badge-pending {
   border-radius: 999px;
 }
 
-/* PASO 2: Celeste Armonioso */
+/* PASO 2: Naranja STRACON */
 body.design-v1-1 .section-panel-creacion {
-  border-top: 4px solid #0284C7;
+  border-top: 4px solid #F26522;
 }
 
 body.design-v1-1 .section-panel-creacion .section-header {
-  background: #E0F2FE;
-  color: #0C4A6E;
-  border-bottom: 1.5px solid #7DD3FC;
+  background: #FFF3E8;
+  color: #7C2D12;
+  border-bottom: 1.5px solid #FDBA74;
 }
 
 body.design-v1-1 .section-panel-creacion .section-title {
-  color: #0C4A6E;
+  color: #7C2D12;
   font-size: 1.02rem;
 }
 
 body.design-v1-1 .section-panel-creacion .step-pill-v11 {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
 }
 
 body.design-v1-1 .section-panel-creacion .btn-mine.btn-panel-toggle {
   background: #FFFFFF;
-  color: #0369A1;
-  border-color: #7DD3FC;
+  color: #7C2D12;
+  border-color: #FDBA74;
 }
 
 body.design-v1-1.theme-night .section-panel-creacion .section-header {
-  background: #0C2D48;
-  color: #BAE6FD;
-  border-bottom-color: #0369A1;
+  background: #2A1609;
+  color: #FED7AA;
+  border-bottom-color: #9A3412;
 }
 
 body.design-v1-1.theme-night .section-panel-creacion .section-title {
-  color: #BAE6FD;
+  color: #FED7AA;
 }
 
 body.design-v1-1.theme-night .section-panel-creacion .btn-mine.btn-panel-toggle {
   background: #0E1D30;
-  color: #BAE6FD;
-  border-color: #0369A1;
+  color: #FED7AA;
+  border-color: #9A3412;
 }
 
 /* PASO 3: Azul Acero Profundo */
@@ -5127,7 +5119,7 @@ body.design-v1-1 .m6-period-summary {
 }
 
 body.design-v1-1 .m6-section-pill {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
 }
 
@@ -5181,7 +5173,7 @@ body.design-v1-1 .equipment-chip-group.active {
 
 body.design-v1-1 .equipment-chip.active .chip-count,
 body.design-v1-1 .equipment-chip-group.active .chip-count {
-  background: #0284C7;
+  background: #F26522;
   color: #FFFFFF;
 }
 
@@ -5227,7 +5219,7 @@ body.design-v1-1 .field-group {
 body.design-v1-1 .media-capture-box {
   background: var(--bg-card);
   border: 1.5px dashed var(--border-subtle);
-  border-left: 4px solid #38BDF8;
+  border-left: 4px solid #F26522;
   border-radius: 10px;
 }
 
@@ -5245,7 +5237,7 @@ body.design-v1-1.theme-night .field-group {
 body.design-v1-1.theme-night .media-capture-box {
   background: #142842;
   border-color: #33557D;
-  border-left-color: #38BDF8;
+  border-left-color: #FF7A1A;
 }
 
 body.design-v1-1 .input-mine,
@@ -5267,7 +5259,7 @@ body.design-v1-1.theme-night .textarea-mine {
 body.design-v1-1 .operational-table.report-main-table th {
   background: #002B5C;
   border-right: none;
-  border-bottom: 3px solid #38BDF8;
+  border-bottom: 3px solid #F26522;
   font-size: 0.78rem;
   padding: 0.65rem 0.75rem;
 }
@@ -5304,7 +5296,7 @@ body.design-v1-1 .operational-table.report-main-table tbody td.report-equip-cell
 }
 
 body.design-v1-1 .operational-table.report-main-table tbody td.report-elapsed-cell {
-  border-left: 5px solid #38BDF8;
+  border-left: 5px solid #F26522;
 }
 
 body.design-v1-1.theme-night .operational-table.report-main-table tbody tr.report-row-initial td,
@@ -5331,15 +5323,15 @@ body.design-v1-1.theme-night .equip-date-box {
 }
 
 body.design-v1-1 .operational-table.report-main-table tbody tr.report-row-followup td.report-slot-cell {
-  background: #F4FAFF;
+  background: #FFFBF6;
 }
 
 body.design-v1-1.theme-night .operational-table.report-main-table tbody tr.report-row-followup td.report-slot-cell {
-  background: #10243B;
+  background: #13253B;
 }
 
 body.design-v1-1 .slot-followup {
-  border-left: 3px solid #38BDF8;
+  border-left: 3px solid #F26522;
   padding-left: 0.65rem;
 }
 
@@ -5367,7 +5359,7 @@ body.design-v1-1 .table-status-tab-btn {
 }
 
 body.design-v1-1 .table-status-tab-btn.active {
-  box-shadow: inset 0 -2px 0 #38BDF8, 0 2px 8px rgba(0, 43, 92, 0.16);
+  box-shadow: inset 0 -2px 0 #F26522, 0 2px 8px rgba(0, 43, 92, 0.16);
 }
 
 /* Tarjetas Móviles para Celular (<= 700px en Diseño 1.1) */
@@ -5473,9 +5465,9 @@ body.design-v1-1 .table-status-tab-btn.active {
   }
 
   body.design-v1-1 .m1-seg-strip {
-    background: #F0F9FF;
-    border-top: 1.5px dashed #7DD3FC;
-    border-left: 4px solid #38BDF8;
+    background: #FFF8F1;
+    border-top: 1.5px dashed #FDBA74;
+    border-left: 4px solid #F26522;
     margin: 0 0.65rem 0.65rem 0.65rem;
     border-radius: 8px;
     padding: 0.55rem 0.65rem;
@@ -5488,8 +5480,8 @@ body.design-v1-1 .table-status-tab-btn.active {
   }
 
   body.design-v1-1.theme-night .m1-seg-strip {
-    background: #0F253E;
-    border-top-color: #0369A1;
+    background: #1B293C;
+    border-top-color: #9A3412;
   }
 
   body.design-v1-1.theme-night .m1-seg-strip.is-resolved {
@@ -5507,7 +5499,7 @@ body.design-v1-1 .table-status-tab-btn.active {
   body.design-v1-1 .m1-seg-title {
     font-size: 0.78rem;
     font-weight: 900;
-    color: #0369A1;
+    color: #C2410C;
   }
 
   body.design-v1-1 .m1-seg-title.is-resolved {
@@ -5573,12 +5565,8 @@ body.design-v1-1 .m6-kpi-card.is-critical {
 }
 
 body.design-v1-1 .m6-kpi-card.is-active {
-  background: #F0F9FF;
-  border-color: #7DD3FC;
-}
-
-body.design-v1-1 .m6-kpi-card.is-active .m6-kpi-value {
-  color: #0284C7;
+  background: #FFF7ED;
+  border-color: #FED7AA;
 }
 
 body.design-v1-1 .m6-kpi-card.is-resolved {
@@ -5597,12 +5585,8 @@ body.design-v1-1.theme-night .m6-kpi-card.is-critical {
 }
 
 body.design-v1-1.theme-night .m6-kpi-card.is-active {
-  background: rgba(2, 132, 199, 0.18);
-  border-color: #0369A1;
-}
-
-body.design-v1-1.theme-night .m6-kpi-card.is-active .m6-kpi-value {
-  color: #38BDF8;
+  background: rgba(234, 88, 12, 0.18);
+  border-color: #9A3412;
 }
 
 body.design-v1-1.theme-night .m6-kpi-card.is-resolved {
@@ -5617,23 +5601,8 @@ body.design-v1-1 .m6-daily-meta-grid {
   border-color: var(--border-subtle);
 }
 
-body.design-v1-1 .m6-date-group-box.is-active-group {
-  border-left: 4px solid #38BDF8;
-}
-
-body.design-v1-1 .btn-mine.btn-m6-wa {
-  background: #0284C7;
-  border-color: #0369A1;
-  color: #FFFFFF;
-}
-
-body.design-v1-1 .btn-mine.btn-m6-wa:hover:not(:disabled) {
-  background: #0369A1;
-  border-color: #075985;
-}
-
 body.design-v1-1 .m6-executive-table th {
-  border-bottom: 3px solid #38BDF8;
+  border-bottom: 3px solid #F26522;
 }
 
 body.design-v1-1 .m6-executive-table td {
@@ -5651,8 +5620,8 @@ body.design-v1-1 .m6-evidence-thumb-btn {
 }
 
 body.design-v1-1 .m6-inline-followup {
-  background: #F4FAFF;
-  border-left: 3px solid #38BDF8;
+  background: #FFFBF6;
+  border-left: 3px solid #F26522;
 }
 
 body.design-v1-1 .m6-inline-followup.is-resolved {
@@ -5661,7 +5630,7 @@ body.design-v1-1 .m6-inline-followup.is-resolved {
 }
 
 body.design-v1-1.theme-night .m6-inline-followup {
-  background: #10243B;
+  background: #13253B;
 }
 
 body.design-v1-1.theme-night .m6-inline-followup.is-resolved {
